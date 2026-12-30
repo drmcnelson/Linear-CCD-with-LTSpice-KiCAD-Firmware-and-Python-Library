@@ -165,7 +165,7 @@ The large capacitances also factor into how we drive these pins, rise times with
 The preferred way to drive the gate pins is with a buffer and series resistor, as shown in the following.
 For a 3.3V drive, a 150 ohm resistor sets the rise to 90nsecs for the SH pin and limits the current to 22mA.
 For a 1 usec pulse, this gives a rise time that is less than 1/10 of the pulse width.
-The buffer can be a 74LVC1G34, or one channel of a 74LVC3G34, which can drive 25mA.
+The buffer can be a 74LVC1G34, or one channel of a 74VLC3G34, which can drive 25mA.
 
 ![singlegate](https://github.com/user-attachments/assets/c67f9783-9346-4ee8-9e86-164fbfa76bcd)
 
@@ -174,9 +174,9 @@ If the gate is driven directly from the Teensy, the response is current limited,
 That works out to 500nsecs.
 So, driving the gates from the digital I/O pins can work, if you can accomodate the longer pulse duration needed for the current limited pulse rise time.
 
-In this repo we provide two sub-directories for designs for the all-in-one TCD1304 and Teensy, with and without the 25mA pulse driver (74LVC3G34).  The version with 25mA gate drivers is the preferred version.  The KiCad files for that version are [here](TCD1304Rev2GDKiCAD).
+In this repo we provide two sub-directories for designs for the all-in-one TCD1304 and Teensy, with and without the 25mA pulse driver (74VLC3G34).  The verion with 25mA gate drivers is the preferred version.  The KiCad files for that version are [here](TCD1304Rev2GDKiCAD).
 
-On the [Rev 2G schematic](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2Fdrmcnelson%2FLinear-CCD-with-LTSpice-KiCAD-Firmware-and-Python-Library%2Fblob%2Fmain%2FTCD1304Rev2GDKiCAD%2FTCD1304Rev2G.kicad_sch&view=schematic), the three drivers share one package, `U4` (74LVC3G34). On the [board](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2Fdrmcnelson%2FLinear-CCD-with-LTSpice-KiCAD-Firmware-and-Python-Library%2Fblob%2Fmain%2FTCD1304Rev2GDKiCAD%2FTCD1304Rev2G.kicad_pcb&view=pcb), follow the series resistors to the CCD inputs. `R8` feeds SH (U1 pin 5), `R9` feeds the master clock (pin 4), and `R10` feeds ICG (pin 3).
+ECAD Forge · [Rev 2G schematic](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2Fdrmcnelson%2FLinear-CCD-with-LTSpice-KiCAD-Firmware-and-Python-Library%2Fblob%2Fmain%2FTCD1304Rev2GDKiCAD%2FTCD1304Rev2G.kicad_sch&view=schematic) · [Rev 2G PCB](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2Fdrmcnelson%2FLinear-CCD-with-LTSpice-KiCAD-Firmware-and-Python-Library%2Fblob%2Fmain%2FTCD1304Rev2GDKiCAD%2FTCD1304Rev2G.kicad_pcb&view=pcb)
 
 For our high-end board with 16 bit ADC and faster timing, see our repo ![here](https://github.com/drmcnelson/TCD1304-Sensor-Device-Designed-for-Linear-Response-and-Reproducibility).
 
